@@ -6,7 +6,6 @@ import html
 from dotenv import load_dotenv
 from email.message import EmailMessage
 
-# Load credentials
 load_dotenv()
 
 EMAIL = os.getenv("EMAIL_ADDRESS")
@@ -14,11 +13,9 @@ PASSWORD = os.getenv("EMAIL_PASSWORD")
 
 CSV_FILE = "recipients.csv"
 
-# True = Send emails, False = Preview only
+
 SEND_EMAILS = True
 
-
-# Create personalized email
 def create_email(name, receiver):
 
     msg = EmailMessage()
@@ -40,7 +37,7 @@ Best Regards,
 Email Marketing Team
 """)
 
-    # HTML email content
+
     msg.add_alternative(f"""
     <html>
     <body style="font-family: Arial; padding: 20px;">
@@ -57,7 +54,7 @@ Email Marketing Team
     return msg
 
 
-# Main campaign
+
 def send_campaign():
 
     df = pd.read_csv(CSV_FILE)
@@ -123,7 +120,7 @@ def send_campaign():
         if server:
             server.quit()
 
-    # Save campaign report
+    
     pd.DataFrame(report).to_csv("campaign_report.csv", index=False)
 
     print("\n========== CAMPAIGN REPORT ==========")
@@ -134,7 +131,7 @@ def send_campaign():
     print("=====================================")
 
 
-# Execute program
+
 if __name__ == "__main__":
 
     if not EMAIL or (SEND_EMAILS and not PASSWORD):
